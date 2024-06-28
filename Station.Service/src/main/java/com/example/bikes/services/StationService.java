@@ -1,0 +1,78 @@
+package com.example.bikes.services;
+
+import com.example.bikes.dtos.StationDto;
+import com.example.bikes.dtos.input.CreateStationDto;
+import com.example.bikes.dtos.input.UpdateStationDto;
+import com.example.bikes.models.Station;
+import com.example.bikes.repositories.StationRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class StationService {
+    @Autowired
+    private StationRepository _stationRepository;
+
+    public List<StationDto> getAllStations() {
+        List<Station> stations = _stationRepository.findAll();
+
+        return stations.stream().map(this::convertToDto).collect(Collectors.toList());
+    }
+
+    public StationDto createStation(CreateStationDto createStationDto) {
+        Station station = convertToEntity(createStationDto);
+
+        _stationRepository.save(station);
+
+        return convertToDto(station);
+    }
+
+    public StationDto updateStation(UpdateStationDto updateStationDto) {
+        Optional<Station> existingStation = _stationRepository.findById(updateStationDto.getStationId());
+
+        if(existingStation.isEmpty()) {
+            return null;
+        }
+
+        Station station = convertToEntity(updateStationDto);
+
+        _stationRepository.save(station);
+
+        return convertToDto(station);
+    }
+
+    private StationDto convertToDto(Station station) {
+        StationDto stationDto = new StationDto();
+        stationDto.setLatitude(station.getLatitude());
+        stationDto.setLongitude(station.getLongitude());
+        stationDto.setName(station.getName());
+        stationDto.setCreationDateTime(station.getCreationDateTime());
+        stationDto.setStationId(station.getStationId());
+        return stationDto;
+    }
+
+    private Station convertToEntity(CreateStationDto createStationDto) {
+        Station station = new Station();
+        station.setLatitude(createStationDto.getLatitude());
+        station.setLongitude(createStationDto.getLongitude());
+        station.setName(createStationDto.getName());
+        station.setCreationDateTime(createStationDto.getCreationDateTime());
+
+        return station;
+    }
+
+    private Station convertToEntity(UpdateStationDto updateStationDto) {
+        Station station = new Station();
+        station.setLatitude(updateStationDto.getLatitude());
+        station.setLongitude(updateStationDto.getLongitude());
+        station.setName(updateStationDto.getName());
+        station.setCreationDateTime(updateStationDto.getCreationDateTime());
+        station.setStationId(updateStationDto.getStationId());
+
+        return station;
+    }
+}

@@ -1,0 +1,40 @@
+# Maven
+target/
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+logs/
+
+# Compiled Java bytecode
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Mac OSX specific files
+.DS_Store
+
+# Eclipse specific files
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA specific files
+*.iws
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/modules.xml
+.idea/.name
+
+# Spring Boot specific
+spring-boot-starter-*/
+
+
+# Ignore local Maven repository (optional)
+# Uncomment if you want to ignore your local Maven repository
+# .m2/
