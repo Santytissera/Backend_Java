@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -21,8 +22,8 @@ public class RentDTO {
 
     private Long idReturnStation;
 
-    private Date rentDateTime;
-    private Date returnDateTime;
+    private LocalDateTime rentDateTime;
+    private LocalDateTime returnDateTime;
 
     private Long amount;
 
