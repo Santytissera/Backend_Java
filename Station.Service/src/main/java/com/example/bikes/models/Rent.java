@@ -19,20 +19,20 @@ public class Rent {
     @Column(name = "ID")
     private Long id;
     @Column(name = "ID_CLIENTE")
-    private String id_Cliente;
+    private String id_Customer;
     @Column(name = "ESTADO")
-    private int estado ;
+    private int state ;
     @Column(name = "ESTACION_RETIRO")
-    private Long id_Retiro;
+    private Long id_RentStation;
     @Column(name = "ESTACION_DEVOLUCION")
-    private Long id_devolucion;
+    private Long id_ReturnStation;
     @Column(name = "FECHA_HORA_RETIRO")
-    private Date fechaHoraRetiro;
+    private Date rentDateTime;
     @Column(name = "FECHA_HORA_DEVOLUCION")
-    private Date fechaHoraDevolucion;
+    private Date returnDateTime;
     @Column(name = "MONTO")
-    private Long monto;
+    private Long amount;
     @Column(name = "ID_TARIFA")
-    private Long id_tarifa;
+    private Long idFare;
 
 }

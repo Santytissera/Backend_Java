@@ -10,8 +10,8 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreateRentDTO {
-    private String id_Cliente;
-    private int estado;
-    private Long id_Retiro;
-    private Date fechaHoraRetiro;
+    private String idCustomer;
+    private int state;
+    private Long idRentStation;
+    private Date rentDateTime;
 }

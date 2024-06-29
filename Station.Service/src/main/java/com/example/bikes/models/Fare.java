@@ -1,4 +1,4 @@
 package com.example.bikes.models;
 
-public class Tarifa {
+public class Fare {
 }

@@ -11,22 +11,22 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/v1/alquileres")
+@RequestMapping("api/v1/rents")
 public class RentController {
 
     @Autowired
     private RentService rentService;
 
     @GetMapping()
-    public ResponseEntity<List<RentDTO>> getAlquileres(){
-        return ResponseEntity.ok(rentService.getAllAlquileres());
+    public ResponseEntity<List<RentDTO>> getRents(){
+        return ResponseEntity.ok(rentService.getAllRents());
     }
 
-    @GetMapping("/{id_cliente}")
-    public ResponseEntity<List<RentDTO>>getByCliente(@PathVariable ("id_cliente") String id_cliente){
-        List<RentDTO> alquileres = rentService.getByCliente(id_cliente);
-        if (alquileres != null){
-            return ResponseEntity.ok(alquileres);
+    @GetMapping("/{idCustomer}")
+    public ResponseEntity<List<RentDTO>>getByCustomer(@PathVariable ("idCustomer") String idCustomer){
+        List<RentDTO> rents = rentService.getByCustomer(idCustomer);
+        if (rents != null){
+            return ResponseEntity.ok(rents);
         }else{
             return ResponseEntity.notFound().build();
         }
@@ -34,14 +34,14 @@ public class RentController {
     }
 
     @PostMapping
-    public ResponseEntity<RentDTO> createAlquiler(@RequestBody CreateRentDTO createRentDTO){
-        return ResponseEntity.ok(rentService.createAlquiler(createRentDTO));
+    public ResponseEntity<RentDTO> createRent(@RequestBody CreateRentDTO createRentDTO){
+        return ResponseEntity.ok(rentService.createRent(createRentDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RentDTO> updateAlquiler(@PathVariable("id") Long id,
+    public ResponseEntity<RentDTO> updateRent(@PathVariable("id") Long id,
                                                   @RequestBody UpdateRentDTO updateRentDto) {
-        RentDTO updatedRentDto = rentService.updateAlquiler(id, updateRentDto);
+        RentDTO updatedRentDto = rentService.updateRent(id, updateRentDto);
 
         if (updatedRentDto != null) {
             return ResponseEntity.ok(updatedRentDto);

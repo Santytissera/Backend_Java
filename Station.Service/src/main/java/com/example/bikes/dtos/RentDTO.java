@@ -13,18 +13,18 @@ public class RentDTO {
 
     private Long id;
 
-    private String id_Cliente;
+    private String idCustomer;
 
-    private int estado ;
+    private int state ;
 
-    private Long id_Retiro;
+    private Long idRentStation;
 
-    private Long id_devolucion;
+    private Long idReturnStation;
 
-    private Date fechaHoraRetiro;
-    private Date fechaHoraDevolucion;
+    private Date rentDateTime;
+    private Date returnDateTime;
 
-    private Long monto;
+    private Long amount;
 
-    private Long id_tarifa;
+    private Long idFare;
 }

@@ -10,8 +10,8 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateRentDTO {
-    private int estado;
-    private Long id_devolucion;
-    private Date fechaHoraDevolucion;
-    private Long monto;
+    private int state;
+    private Long idReturnStation;
+    private Date returnDateTime;
+    private Long amount;
 }
