@@ -8,6 +8,7 @@ import com.example.bikes.repositories.StationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -21,6 +22,35 @@ public class StationService {
         List<Station> stations = _stationRepository.findAll();
 
         return stations.stream().map(this::convertToDto).collect(Collectors.toList());
+    }
+
+    public StationDto getClosestToPoint(double longitude, double latitude) {
+        List<Station> stations = _stationRepository.findAll();
+
+        Station closestStationToPoint = stations.get(0);
+
+        for(Station station : stations) {
+            double currentClosestStationEuclideanDistanceToPoint = getEuclideanDistance(
+                    closestStationToPoint.getLongitude(),
+                    longitude,
+                    closestStationToPoint.getLatitude(),
+                    latitude);
+            double stationEuclideanDistanceToPoint = getEuclideanDistance(
+                    station.getLongitude(),
+                    longitude,
+                    station.getLatitude(),
+                    latitude
+            );
+            if(stationEuclideanDistanceToPoint < currentClosestStationEuclideanDistanceToPoint) {
+                closestStationToPoint = station;
+            }
+        }
+
+        return convertToDto(closestStationToPoint);
+    }
+
+    private double getEuclideanDistance(double x2, double x1, double y2, double y1){
+        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
     }
 
     public StationDto createStation(CreateStationDto createStationDto) {
