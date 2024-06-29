@@ -1,14 +1,13 @@
-package com.example.bikes.services;
+package com.example.station.services;
 
-import com.example.bikes.dtos.StationDto;
-import com.example.bikes.dtos.input.CreateStationDto;
-import com.example.bikes.dtos.input.UpdateStationDto;
-import com.example.bikes.models.Station;
-import com.example.bikes.repositories.StationRepository;
+import com.example.station.dtos.StationDto;
+import com.example.station.dtos.input.CreateStationDto;
+import com.example.station.dtos.input.UpdateStationDto;
+import com.example.station.models.Station;
+import com.example.station.repositories.StationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;

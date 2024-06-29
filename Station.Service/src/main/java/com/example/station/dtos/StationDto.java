@@ -1,8 +1,10 @@
-package com.example.bikes.dtos.input;
+package com.example.station.dtos;
 
 import java.time.LocalDateTime;
 
-public class CreateStationDto {
+public class StationDto {
+    private Long stationId;
+
     private String name;
 
     private LocalDateTime creationDateTime;
@@ -10,6 +12,14 @@ public class CreateStationDto {
     private double latitude;
 
     private double longitude;
+
+    public Long getStationId() {
+        return stationId;
+    }
+
+    public void setStationId(Long stationId) {
+        this.stationId = stationId;
+    }
 
     public String getName() {
         return name;

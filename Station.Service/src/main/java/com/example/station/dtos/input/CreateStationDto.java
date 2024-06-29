@@ -1,12 +1,8 @@
-package com.example.bikes.dtos;
-
-import jakarta.persistence.Column;
+package com.example.station.dtos.input;
 
 import java.time.LocalDateTime;
 
-public class StationDto {
-    private Long stationId;
-
+public class CreateStationDto {
     private String name;
 
     private LocalDateTime creationDateTime;
@@ -14,14 +10,6 @@ public class StationDto {
     private double latitude;
 
     private double longitude;
-
-    public Long getStationId() {
-        return stationId;
-    }
-
-    public void setStationId(Long stationId) {
-        this.stationId = stationId;
-    }
 
     public String getName() {
         return name;

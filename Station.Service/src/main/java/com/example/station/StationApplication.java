@@ -1,13 +1,13 @@
-package com.example.bikes;
+package com.example.station;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class BikesApplication {
+public class StationApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(BikesApplication.class, args);
+		SpringApplication.run(StationApplication.class, args);
 	}
 
 }

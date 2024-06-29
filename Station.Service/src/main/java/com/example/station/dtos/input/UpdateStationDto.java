@@ -1,4 +1,4 @@
-package com.example.bikes.dtos.input;
+package com.example.station.dtos.input;
 
 import java.time.LocalDateTime;
 

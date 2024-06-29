@@ -1,4 +1,4 @@
-package com.example.bikes.models;
+package com.example.station.models;
 
 import jakarta.persistence.*;
 

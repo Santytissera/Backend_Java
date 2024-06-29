@@ -1,6 +1,6 @@
-package com.example.bikes.repositories;
+package com.example.station.repositories;
 
-import com.example.bikes.models.Station;
+import com.example.station.models.Station;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,10 +1,9 @@
-package com.example.bikes.controllers;
+package com.example.station.controllers;
 
-import com.example.bikes.dtos.StationDto;
-import com.example.bikes.dtos.input.CreateStationDto;
-import com.example.bikes.dtos.input.UpdateStationDto;
-import com.example.bikes.repositories.StationRepository;
-import com.example.bikes.services.StationService;
+import com.example.station.dtos.StationDto;
+import com.example.station.dtos.input.CreateStationDto;
+import com.example.station.dtos.input.UpdateStationDto;
+import com.example.station.services.StationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
