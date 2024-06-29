@@ -13,7 +13,7 @@ import java.util.Date;
 @Table(name = "ALQUILERES")
 @NoArgsConstructor
 @AllArgsConstructor
-public class Alquiler {
+public class Rent {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID")

@@ -9,9 +9,9 @@ import java.util.Date;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CreateAlquilerDTO {
-    private String id_Cliente;
+public class UpdateRentDTO {
     private int estado;
-    private Long id_Retiro;
-    private Date fechaHoraRetiro;
+    private Long id_devolucion;
+    private Date fechaHoraDevolucion;
+    private Long monto;
 }
