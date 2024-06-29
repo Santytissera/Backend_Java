@@ -8,6 +8,7 @@ import com.example.rent.repositories.RentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,24 +26,27 @@ public class RentService {
         return rents.stream().map(this::convertToDto).toList();
     }
 
-    public RentDTO createRent(CreateRentDTO createRentDto) {
+    public RentDTO createRent(Long idStation, CreateRentDTO createRentDto) {
         Rent rent = convertToEntity(createRentDto);
+        rent.setRentDateTime(LocalDateTime.now());
+        rent.setState(1);
+        rent.setId_RentStation(idStation);
         rentRepository.save(rent);
         return convertToDto(rent);
     }
 
-    public RentDTO updateRent(Long id, UpdateRentDTO updateRentDto) {
+    public RentDTO finishRent(Long id, UpdateRentDTO updateRentDto) {
         Optional<Rent> existingRent = rentRepository.findById(id);
 
         if(existingRent.isEmpty()) {
             return null;
         }
-
         Rent rent = convertToEntity(updateRentDto);
         rent.setId(id);
+        rent.setState(2);
+        rent.setReturnDateTime(LocalDateTime.now());
+
         Rent updatedRent = rentRepository.save(rent);
-
-
 
         return convertToDto(updatedRent);
     }
@@ -65,21 +69,18 @@ public class RentService {
     private Rent convertToEntity(CreateRentDTO createRentDto){
         Rent rent = new Rent();
         rent.setId_Customer(createRentDto.getIdCustomer());
-        rent.setState(createRentDto.getState());
-        rent.setId_ReturnStation(createRentDto.getIdRentStation());
-        rent.setRentDateTime(createRentDto.getRentDateTime());
         return rent;
 
     }
 
     private Rent convertToEntity(UpdateRentDTO updateRentDto){
         Rent rent = new Rent();
-        rent.setState(updateRentDto.getState());
-        rent.setId_RentStation(updateRentDto.getAmount());
-        rent.setRentDateTime(updateRentDto.getReturnDateTime());
         rent.setAmount(updateRentDto.getAmount());
         return rent;
 
     }
 
+    public void deleteRents() {
+        rentRepository.deleteAll();
+    }
 }

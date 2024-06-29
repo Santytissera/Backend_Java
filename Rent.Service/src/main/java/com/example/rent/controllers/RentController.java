@@ -33,21 +33,26 @@ public class RentController {
 
     }
 
-    @PostMapping
-    public ResponseEntity<RentDTO> createRent(@RequestBody CreateRentDTO createRentDTO){
-        return ResponseEntity.ok(rentService.createRent(createRentDTO));
+    @PostMapping("/{idStation}")
+    public ResponseEntity<RentDTO> createRent(@PathVariable ("idStation") Long idStation, @RequestBody CreateRentDTO createRentDTO){
+        return ResponseEntity.ok(rentService.createRent(idStation, createRentDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RentDTO> updateRent(@PathVariable("id") Long id,
+    public ResponseEntity<RentDTO> finishRent(@PathVariable("id") Long id,
                                                   @RequestBody UpdateRentDTO updateRentDto) {
-        RentDTO updatedRentDto = rentService.updateRent(id, updateRentDto);
+        RentDTO updatedRentDto = rentService.finishRent(id, updateRentDto);
 
         if (updatedRentDto != null) {
             return ResponseEntity.ok(updatedRentDto);
         } else {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @DeleteMapping
+    public void deleteRents(){
+        rentService.deleteRents();
     }
 
 }

@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 
@@ -27,12 +28,13 @@ public class Rent {
     @Column(name = "ESTACION_DEVOLUCION")
     private Long id_ReturnStation;
     @Column(name = "FECHA_HORA_RETIRO")
-    private Date rentDateTime;
+    private LocalDateTime rentDateTime;
     @Column(name = "FECHA_HORA_DEVOLUCION")
-    private Date returnDateTime;
+    private LocalDateTime returnDateTime;
     @Column(name = "MONTO")
     private Long amount;
     @Column(name = "ID_TARIFA")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idFare;
 
 }
