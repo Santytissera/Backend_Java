@@ -34,7 +34,6 @@ public class Rent {
     @Column(name = "MONTO")
     private Long amount;
     @Column(name = "ID_TARIFA")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idFare;
 
 }

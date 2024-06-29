@@ -4,12 +4,14 @@ import com.example.station.dtos.StationDto;
 import com.example.station.dtos.input.CreateStationDto;
 import com.example.station.dtos.input.UpdateStationDto;
 import com.example.station.services.StationService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("api/v1/stations")
 public class StationController {
