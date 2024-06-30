@@ -45,4 +45,11 @@ public class StationController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @DeleteMapping("{stationId}")
+    public ResponseEntity deleteStation(@PathVariable("stationId") Long id) {
+        _stationService.deleteStationById(id);
+
+        return ResponseEntity.ok().build();
+    }
 }

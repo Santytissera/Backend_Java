@@ -5,8 +5,6 @@ import java.time.LocalDateTime;
 public class CreateStationDto {
     private String name;
 
-    private LocalDateTime creationDateTime;
-
     private double latitude;
 
     private double longitude;
@@ -17,14 +15,6 @@ public class CreateStationDto {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public LocalDateTime getCreationDateTime() {
-        return creationDateTime;
-    }
-
-    public void setCreationDateTime(LocalDateTime creationDateTime) {
-        this.creationDateTime = creationDateTime;
     }
 
     public double getLatitude() {

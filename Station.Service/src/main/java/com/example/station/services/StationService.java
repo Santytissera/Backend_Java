@@ -8,6 +8,7 @@ import com.example.station.repositories.StationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -74,6 +75,10 @@ public class StationService {
         return convertToDto(station);
     }
 
+    public void deleteStationById(Long stationId) {
+        _stationRepository.deleteById(stationId);
+    }
+
     private StationDto convertToDto(Station station) {
         StationDto stationDto = new StationDto();
         stationDto.setLatitude(station.getLatitude());
@@ -89,7 +94,7 @@ public class StationService {
         station.setLatitude(createStationDto.getLatitude());
         station.setLongitude(createStationDto.getLongitude());
         station.setName(createStationDto.getName());
-        station.setCreationDateTime(createStationDto.getCreationDateTime());
+        station.setCreationDateTime(LocalDateTime.now());
 
         return station;
     }
@@ -99,7 +104,6 @@ public class StationService {
         station.setLatitude(updateStationDto.getLatitude());
         station.setLongitude(updateStationDto.getLongitude());
         station.setName(updateStationDto.getName());
-        station.setCreationDateTime(updateStationDto.getCreationDateTime());
         station.setStationId(updateStationDto.getStationId());
 
         return station;
