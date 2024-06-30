@@ -25,7 +25,7 @@ public class RentDTO {
     private LocalDateTime rentDateTime;
     private LocalDateTime returnDateTime;
 
-    private Long amount;
+    private Double amount;
 
     private Long idFare;
 }

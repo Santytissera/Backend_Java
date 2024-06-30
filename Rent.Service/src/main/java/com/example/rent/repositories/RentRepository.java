@@ -10,6 +10,6 @@ import java.util.List;
 
 @Repository
 public interface RentRepository extends JpaRepository<Rent, Long> {
-    @Query(value = "select r.* from alquileres a where a.idCustomer = :idCustomer", nativeQuery = true)
+    @Query(value = "select r from Rent r where r.id_Customer = :idCustomer")
     List<Rent> findByCustomer(@Param("idCustomer")String idCustomer);
 }

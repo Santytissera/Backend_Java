@@ -11,8 +11,5 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateRentDTO {
-    private int state;
     private Long idReturnStation;
-    private LocalDateTime returnDateTime;
-    private Long amount;
 }

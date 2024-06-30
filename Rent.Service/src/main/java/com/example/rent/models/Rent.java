@@ -32,7 +32,7 @@ public class Rent {
     @Column(name = "FECHA_HORA_DEVOLUCION")
     private LocalDateTime returnDateTime;
     @Column(name = "MONTO")
-    private Long amount;
+    private Double amount;
     @Column(name = "ID_TARIFA")
     private Long idFare;
 
