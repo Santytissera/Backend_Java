@@ -24,10 +24,13 @@ import org.json.JSONObject;
 
 @Service
 public class RentService {
-    @Autowired
-    private RentRepository rentRepository;
-    @Autowired
-    private FareRepository fareRepository;
+    private final RentRepository rentRepository;
+    private final FareRepository fareRepository;
+
+    public RentService(RentRepository rentRepository, FareRepository fareRepository) {
+        this.rentRepository = rentRepository;
+        this.fareRepository = fareRepository;
+    }
 
     public List<RentDTO> getAllRents() {
         List<Rent> rents = rentRepository.findAll();
@@ -171,6 +174,10 @@ public class RentService {
         return convertToFinalizedRentDto(existingRent.get(), currency);
     }
 
+    public void deleteById(long rentId) {
+        rentRepository.deleteById(rentId);
+    }
+
     private RentDTO convertToDto(Rent rent){
         RentDTO rentDTO = new RentDTO();
         rentDTO.setId(rent.getId());
@@ -208,9 +215,5 @@ public class RentService {
         rent.setId_Customer(createRentDto.getCustomerId());
         return rent;
 
-    }
-
-    public void deleteRents() {
-        rentRepository.deleteAll();
     }
 }

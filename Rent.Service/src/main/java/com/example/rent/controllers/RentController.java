@@ -19,42 +19,43 @@ import java.util.List;
 @RestController
 @RequestMapping("api/v1/rents")
 public class RentController {
+    private RentService _rentService;
 
-    @Autowired
-    private RentService rentService;
+    public RentController(RentService rentService) {
+        _rentService = rentService;
+    }
 
     @GetMapping()
     public ResponseEntity<List<RentDTO>> getRents() {
-        return ResponseEntity.ok(rentService.getAllRents());
+        return ResponseEntity.ok(_rentService.getAllRents());
     }
 
     @GetMapping("/{idCustomer}")
     public ResponseEntity<List<RentDTO>> getByCustomer(@PathVariable("idCustomer") String idCustomer) {
-        List<RentDTO> rents = rentService.getByCustomer(idCustomer);
+        List<RentDTO> rents = _rentService.getByCustomer(idCustomer);
         if (rents != null) {
             return ResponseEntity.ok(rents);
         } else {
             return ResponseEntity.notFound().build();
         }
-
     }
 
     @PostMapping()
     public ResponseEntity<RentDTO> createRent(@RequestBody CreateRentDTO createRentDTO) {
-        return ResponseEntity.ok(rentService.createRent(createRentDTO));
+        return ResponseEntity.ok(_rentService.createRent(createRentDTO));
     }
 
     @PostMapping("{rentId}/getRentCost")
     public ResponseEntity<RentCostDto> getRentCost(@PathVariable("rentId") Long rentId,
                                                    @RequestParam(name = "currency", required = false, defaultValue = "ARS") String currency){
-        return ResponseEntity.ok(rentService.getRentCost(rentId, currency.toUpperCase()));
+        return ResponseEntity.ok(_rentService.getRentCost(rentId, currency.toUpperCase()));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<FinalizedRentDTO> finishRent(@PathVariable("id") Long id,
                                               @RequestParam(name = "currency", required = false, defaultValue = "ARS") String currency,
                                               @RequestBody UpdateRentDTO updateRentDto) {
-        FinalizedRentDTO updatedRentDto = rentService.finishRent(id, updateRentDto, currency);
+        FinalizedRentDTO updatedRentDto = _rentService.finishRent(id, updateRentDto, currency);
 
         if (updatedRentDto != null) {
             return ResponseEntity.ok(updatedRentDto);
@@ -63,9 +64,11 @@ public class RentController {
         }
     }
 
-    @DeleteMapping
-    public void deleteRents(){
-        rentService.deleteRents();
+    @DeleteMapping("/id")
+    public ResponseEntity deleteById(@PathVariable("id") Long id){
+        _rentService.deleteById(id);
+
+        return ResponseEntity.ok().build();
     }
 
 }
