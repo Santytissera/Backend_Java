@@ -14,8 +14,8 @@
 	<name>tpi</name>
 	<description>Demo project for Spring Boot</description>
 	<modules>
-		<module>estaciones</module>
-		<module>alquileres</module>
+		<module>Station.Service</module>
+		<module>Rent.Service</module>
 		<module>gateway</module>
 	</modules>
 	<properties>
