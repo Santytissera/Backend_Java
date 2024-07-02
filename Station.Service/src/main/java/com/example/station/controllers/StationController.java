@@ -18,6 +18,8 @@ public class StationController {
     @Autowired
     private StationService _stationService;
 
+    public StationController(StationService stationService) { _stationService = stationService;}
+
     @GetMapping()
     public ResponseEntity<List<StationDto>> getStations() {
         return ResponseEntity.ok(_stationService.getAllStations());

@@ -18,6 +18,8 @@ public class StationService {
     @Autowired
     private StationRepository _stationRepository;
 
+    public StationService(StationRepository stationRepository) { _stationRepository = stationRepository;}
+
     public List<StationDto> getAllStations() {
         List<Station> stations = _stationRepository.findAll();
 

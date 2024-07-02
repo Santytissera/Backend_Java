@@ -142,4 +142,6 @@ public class RentControllerTests {
 
         Assertions.assertEquals(result.getStatusCode(), HttpStatusCode.valueOf(200));
     }
+
+
 }

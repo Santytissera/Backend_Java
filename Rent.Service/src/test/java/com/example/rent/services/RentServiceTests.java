@@ -31,7 +31,6 @@ public class RentServiceTests {
 
     @Test
     public void getAll_returns_customer() {
-        String customerId = "testCustomerId";
 
         Rent rent1 = new Rent();
         Rent rent2 = new Rent();
