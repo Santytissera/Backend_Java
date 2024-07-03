@@ -5,11 +5,13 @@ import com.example.rent.dtos.input.CreateFareDTO;
 import com.example.rent.dtos.input.UpdateFareDTO;
 import com.example.rent.models.Fare;
 import com.example.rent.repositories.FareRepository;
+import org.springframework.stereotype.Service;
 
 import java.time.Month;
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class FareService {
     private final FareRepository fareRepository;
 

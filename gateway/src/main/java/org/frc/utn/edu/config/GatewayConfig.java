@@ -17,6 +17,7 @@ public class GatewayConfig {
         return builder.routes()
                 // Ruteo al Microservicio de Alquileres
                 .route(p -> p.path("/api/v1/rents/**").uri(uriAlquileres))
+                .route(p -> p.path("/api/v1/fares/**").uri(uriAlquileres))
                 // Ruteo al Microservicio de Estaciones
                 .route(p -> p.path("/api/v1/stations/**").uri(uriEstaciones))
                 .build();

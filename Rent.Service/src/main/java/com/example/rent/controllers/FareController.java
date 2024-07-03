@@ -26,7 +26,7 @@ public class FareController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<FareDTO> getFareById(@RequestParam(name = "fareId") Long fareId) {
+    public ResponseEntity<FareDTO> getFareById(@PathVariable(name = "id") Long fareId) {
         return ResponseEntity.ok(_fareService.getById(fareId));
     }
     @PostMapping()
@@ -45,7 +45,7 @@ public class FareController {
         }
     }
 
-    @DeleteMapping("/id")
+    @DeleteMapping("/{id}")
     public ResponseEntity deleteById(@PathVariable("id") Long id){
         _fareService.deleteById(id);
 

@@ -1,0 +1,427 @@
+{
+	"info": {
+		"_postman_id": "0c0d5f2f-939e-46d8-a909-3e1616a29392",
+		"name": "TPI - Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "36638542"
+	},
+	"item": [
+		{
+			"name": "RENT",
+			"item": [
+				{
+					"name": "GET ALL RENTS",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/rents"
+					},
+					"response": []
+				},
+				{
+					"name": "RENT",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": \"PABLO\",\n  \"stationId\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/rents"
+					},
+					"response": []
+				},
+				{
+					"name": "Get rent cost",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/v1/rents/12/getRentCost?currency=ARS",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"rents",
+								"12",
+								"getRentCost"
+							],
+							"query": [
+								{
+									"key": "currency",
+									"value": "ARS"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by customer id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/rents/PABLO"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/rents/12"
+					},
+					"response": []
+				},
+				{
+					"name": "RENT",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idReturnStation\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/v1/rents/12?currency=ARS",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"rents",
+								"12"
+							],
+							"query": [
+								{
+									"key": "currency",
+									"value": "ARS"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "STATION",
+			"item": [
+				{
+					"name": "Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stationId\": 38,\n  \"name\": \"Test-14\",\n  \"latitude\": 22,\n  \"longitude\": 65\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/stations"
+					},
+					"response": []
+				},
+				{
+					"name": "All Stations",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stationId\": 0,\n  \"name\": \"string\",\n  \"latitude\": 0,\n  \"longitude\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/stations"
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test9\",\n    \"latitude\": 1,\n    \"longitude\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/stations"
+					},
+					"response": []
+				},
+				{
+					"name": "Get closest to point",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/v1/stations/closestToPoint?longitude=-64.19409112111947&latitude=-31.442961123175007",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"v1",
+								"stations",
+								"closestToPoint"
+							],
+							"query": [
+								{
+									"key": "longitude",
+									"value": "-64.19409112111947"
+								},
+								{
+									"key": "latitude",
+									"value": "-31.442961123175007"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/stations/36"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fare",
+			"item": [
+				{
+					"name": "Get all fares",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/fares"
+					},
+					"response": []
+				},
+				{
+					"name": "Get by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/fares/2"
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dayOfWeek\": 3,\n  \"day\": 1,\n  \"month\": 12,\n  \"year\": 2022,\n  \"fixedAmount\": 250,\n  \"fractionMinuteAmount\": 3,\n  \"kilometerAmount\": 25,\n  \"hourlyAmount\": 13\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/fares"
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dayOfWeek\": 1,\n  \"day\": 2,\n  \"month\": 11,\n  \"year\": 2024,\n  \"fixedAmount\": 450,\n  \"fractionMinuteAmount\": 2,\n  \"kilometerAmount\": 22,\n  \"hourlyAmount\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:8081/api/v1/fares/22"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete by id",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{token}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:8081/api/v1/fares/22"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJ1TGxfYTVHNFFKUnhhc3pGLUVYRVFNRVYzaC1mSXhmNnF5bWdNWHZPc3ZnIn0.eyJleHAiOjE3MTk5NjczODYsImlhdCI6MTcxOTk2NzA4NiwianRpIjoiNDhkYTRhZTMtODg4YS00NzgyLTgyNWEtYmE1MDRiNGY5NjZmIiwiaXNzIjoiaHR0cHM6Ly9sYWJzeXMuZnJjLnV0bi5lZHUuYXIvYWltL3JlYWxtcy9iYWNrZW5kLWVqZW1wbG9zIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImE2ODlmYjUwLTU1Y2QtNDJlZC05MzI4LWUyMWQxYTc5NDcyMSIsInR5cCI6IkJlYXJlciIsImF6cCI6ImVqZW1wbG9fY2xpZW50Iiwic2Vzc2lvbl9zdGF0ZSI6IjFiYmIyMWUzLWRhMmYtNDQxOC05ZTczLWE3Y2MzZDUxZTlhZSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJkZWZhdWx0LXJvbGVzLWJhY2tlbmQtZWplbXBsb3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsIkFETUlOIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJwcm9maWxlIGVqZW1wbG8tc2NvcGUgZW1haWwiLCJzaWQiOiIxYmJiMjFlMy1kYTJmLTQ0MTgtOWU3My1hN2NjM2Q1MWU5YWUiLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6IkVqZW1wbG8gQWRtaW4iLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJlamVtcGxvX2FkbWluIiwiZ2l2ZW5fbmFtZSI6IkVqZW1wbG8iLCJmYW1pbHlfbmFtZSI6IkFkbWluIiwiYXV0aG9yaXRpZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJkZWZhdWx0LXJvbGVzLWJhY2tlbmQtZWplbXBsb3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsIkFETUlOIl19.EaFGm5aZbJBVhhXK_wp4TvV-GcRBRoiZ74jf468L5Ghqf5sPn3xeNhq47L8PaS0Q9mhiM5DHbShJ6u8NnbcFCr43eb9aOiMXvTUr06Lg4S4qdODfGPf5xcqxbuzOlj92XumVQgvlXKAdCl3NQMLJGcEx6C6Ejv8-9513Z_vHQCFIzKAMI4k1iYrZ5LYs_DNxKES_K3pM9MfuMxDCyOTBfcpot4NW7-VTY9egc-fvCWGL1grzwUEOsjeOUIxep4fzsCWa6Uh_EiD_l2eg4doc-9_deQplde9vx1Ytj6XneJcW5Im4fWjl5u-p3C3zC4NxevZeTHZ5AfoCGSoUo5kt_g"
+		}
+	]
+}
