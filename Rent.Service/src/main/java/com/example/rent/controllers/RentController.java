@@ -45,7 +45,7 @@ public class RentController {
         return ResponseEntity.ok(_rentService.createRent(createRentDTO));
     }
 
-    @PostMapping("{rentId}/getRentCost")
+    @GetMapping("{rentId}/getRentCost")
     public ResponseEntity<RentCostDto> getRentCost(@PathVariable("rentId") Long rentId,
                                                    @RequestParam(name = "currency", required = false, defaultValue = "ARS") String currency){
         return ResponseEntity.ok(_rentService.getRentCost(rentId, currency.toUpperCase()));
@@ -64,7 +64,7 @@ public class RentController {
         }
     }
 
-    @DeleteMapping("/id")
+    @DeleteMapping("/{id}")
     public ResponseEntity deleteById(@PathVariable("id") Long id){
         _rentService.deleteById(id);
 

@@ -70,11 +70,14 @@ public class StationService {
             return null;
         }
 
-        Station station = convertToEntity(updateStationDto);
+        existingStation.get().setLatitude(updateStationDto.getLatitude());
+        existingStation.get().setLongitude(updateStationDto.getLongitude());
+        existingStation.get().setName(updateStationDto.getName());
+        existingStation.get().setCreationDateTime(LocalDateTime.now());
 
-        _stationRepository.save(station);
+        _stationRepository.save(existingStation.get());
 
-        return convertToDto(station);
+        return convertToDto(existingStation.get());
     }
 
     public void deleteStationById(Long stationId) {
@@ -97,16 +100,6 @@ public class StationService {
         station.setLongitude(createStationDto.getLongitude());
         station.setName(createStationDto.getName());
         station.setCreationDateTime(LocalDateTime.now());
-
-        return station;
-    }
-
-    private Station convertToEntity(UpdateStationDto updateStationDto) {
-        Station station = new Station();
-        station.setLatitude(updateStationDto.getLatitude());
-        station.setLongitude(updateStationDto.getLongitude());
-        station.setName(updateStationDto.getName());
-        station.setStationId(updateStationDto.getStationId());
 
         return station;
     }

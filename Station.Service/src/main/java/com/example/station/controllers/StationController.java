@@ -26,19 +26,19 @@ public class StationController {
     }
 
     @GetMapping("closestToPoint")
-    public ResponseEntity<StationDto> getStations(@RequestParam(name = "logitude", required = true) double longitude,
+    public ResponseEntity<StationDto> getStations(@RequestParam(name = "longitude", required = true) double longitude,
                                                   @RequestParam(name = "latitude", required = true) double latitude) {
         return ResponseEntity.ok(_stationService.getClosestToPoint(longitude, latitude));
     }
 
 
     @PostMapping()
-    public ResponseEntity<StationDto> createStation(CreateStationDto createStationDto) {
+    public ResponseEntity<StationDto> createStation(@RequestBody CreateStationDto createStationDto) {
         return ResponseEntity.ok(_stationService.createStation(createStationDto));
     }
 
     @PutMapping()
-    public ResponseEntity<StationDto> updateStation(UpdateStationDto updateStationDto) {
+    public ResponseEntity<StationDto> updateStation(@RequestBody UpdateStationDto updateStationDto) {
         StationDto updatedStationDto = _stationService.updateStation(updateStationDto);
 
         if (updatedStationDto != null) {
