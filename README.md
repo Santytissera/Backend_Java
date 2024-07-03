@@ -1,3 +1,8 @@
+# Integrantes
+- Barrera, Pablo
+- Gauna, Daniel
+- Tissera, Santiago
+
 Url de swagger del servicio Rent
 http://localhost:8082/swagger-ui/index.html
 
